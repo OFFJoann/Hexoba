@@ -76,11 +76,6 @@ export function LoginPage() {
           {busy ? 'Ingresando…' : 'Ingresar'}
         </button>
 
-        <div className="admin-login__hint">
-          <strong>Primer ingreso:</strong> usuario <code>admin</code> / contraseña{' '}
-          <code>Cambiar123!</code>. Cámbiala en <b>Seguridad</b> apenas entres.
-        </div>
-
         <Link className="admin-login__link" to="/">
           ← Volver al sitio
         </Link>

@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { Field } from './fields';
 
@@ -6,6 +6,11 @@ import { Field } from './fields';
 export function SecurityEditor() {
   const auth = useAuth();
   const [current, setCurrent] = useState('');
+  const [username, setUsername] = useState(auth.username ?? '');
+
+  useEffect(() => {
+    if (auth.username) setUsername(auth.username);
+  }, [auth.username]);
   const [next, setNext] = useState('');
   const [confirm, setConfirm] = useState('');
   const [message, setMessage] = useState('');
@@ -16,6 +21,11 @@ export function SecurityEditor() {
     event.preventDefault();
     setError('');
     setMessage('');
+    const nextUsername = username.trim();
+    if (!nextUsername) {
+      setError('El usuario no puede estar vacío.');
+      return;
+    }
     if (next !== confirm) {
       setError('La confirmación no coincide.');
       return;
@@ -30,17 +40,17 @@ export function SecurityEditor() {
         method: 'POST',
         credentials: 'same-origin',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ current, next }),
+        body: JSON.stringify({ current, next, username: nextUsername }),
       });
       const data = (await response.json()) as { error?: string };
-      if (!response.ok) throw new Error(data.error || 'No se pudo cambiar la contraseña');
-      setMessage('Contraseña actualizada. Úsala la próxima vez que ingreses.');
+      if (!response.ok) throw new Error(data.error || 'No se pudo actualizar la seguridad');
+      setMessage('Credenciales actualizadas. Úsalas la próxima vez que ingreses.');
       setCurrent('');
       setNext('');
       setConfirm('');
       await auth.refresh();
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Error al cambiar la contraseña');
+      setError(cause instanceof Error ? cause.message : 'Error al actualizar las credenciales');
     } finally {
       setBusy(false);
     }
@@ -58,29 +68,30 @@ export function SecurityEditor() {
           <div className="admin__stat">
             <span>Estado de la contraseña</span>
             <strong style={{ fontSize: '1.1rem' }}>
-              {auth.defaultPassword ? 'Por defecto' : 'Personalizada'}
+              {auth.defaultPassword ? 'Inicial (.env)' : 'Personalizada'}
             </strong>
           </div>
         </div>
         {auth.defaultPassword ? (
           <div className="admin__alert admin__alert--warn" style={{ marginTop: '1rem', marginBottom: 0 }}>
-            Estás usando la contraseña inicial. Cámbiala antes de publicar el sitio.
+            Estás usando la contraseña inicial configurada en el servidor. Cámbiala antes de publicar el sitio.
           </div>
         ) : null}
       </div>
 
       <div className="admin__card">
-        <h2>Cambiar contraseña</h2>
+        <h2>Cambiar usuario y contraseña</h2>
         {error ? <div className="admin__alert admin__alert--error">{error}</div> : null}
         {message ? <div className="admin__alert admin__alert--ok">{message}</div> : null}
         <form onSubmit={submit}>
           <div className="admin__grid">
+            <Field label="Usuario" value={username} onChange={setUsername} help="Usuario para iniciar sesión en /admin." />
             <Field label="Contraseña actual" type="password" value={current} onChange={setCurrent} />
             <Field label="Contraseña nueva" type="password" value={next} onChange={setNext} help="Mínimo 8 caracteres." />
             <Field label="Confirmar contraseña nueva" type="password" value={confirm} onChange={setConfirm} />
           </div>
           <button type="submit" className="admin__btn admin__btn--primary" disabled={busy}>
-            {busy ? 'Actualizando…' : 'Actualizar contraseña'}
+            {busy ? 'Actualizando…' : 'Actualizar credenciales'}
           </button>
         </form>
       </div>
@@ -90,6 +101,7 @@ export function SecurityEditor() {
         <ul className="admin__help" style={{ lineHeight: 1.8, margin: 0 }}>
           <li>Usa una contraseña larga y única para este panel.</li>
           <li>Define <code>SESSION_SECRET</code> en el archivo <code>.env</code> del servidor.</li>
+          <li>El usuario y contraseña iniciales se configuran en <code>.env</code> (<code>ADMIN_USERNAME</code> / <code>ADMIN_PASSWORD</code>) y se usan solo en el primer arranque.</li>
           <li>Sirve el sitio por HTTPS en producción (activarás la cookie <code>Secure</code>).</li>
           <li>Haz copias de <code>data/content.json</code> y <code>data/auth.json</code>.</li>
         </ul>

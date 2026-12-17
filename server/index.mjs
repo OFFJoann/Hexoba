@@ -58,7 +58,7 @@ const SESSION_SECRET =
 const ADMIN_USER = process.env.ADMIN_USERNAME || 'admin';
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'Cambiar123!';
 /** Se recalcula en cada petición: la contraseña puede cambiar sin reiniciar. */
-const isDefaultPassword = () => ADMIN_PASSWORD === 'Cambiar123!' && getAuth().hash === hashPassword('Cambiar123!', getAuth().salt).hash;
+const isDefaultPassword = () => { const auth = getAuth(); return auth.hash === hashPassword(ADMIN_PASSWORD, auth.salt).hash; };
 
 /* -------------------------------------------------------------------------- */
 /*                              Persistencia                                  */
@@ -243,17 +243,25 @@ app.post('/api/auth/logout', (_req, res) => {
 });
 
 app.post('/api/auth/password', requireAuth, (req, res) => {
-  const { current, next } = req.body || {};
+  const { current, next, username } = req.body || {};
   if (typeof next !== 'string' || next.length < 8) {
     return res.status(400).json({ error: 'La contraseña nueva debe tener al menos 8 caracteres.' });
+  }
+  const nextUsername = typeof username === 'string' && username.trim() ? username.trim() : getAuth().username;
+  if (nextUsername.length < 3 || nextUsername.length > 60) {
+    return res.status(400).json({ error: 'El usuario debe tener entre 3 y 60 caracteres.' });
   }
   const auth = getAuth();
   if (typeof current !== 'string' || !verifyPassword(current, auth)) {
     return res.status(401).json({ error: 'La contraseña actual no es correcta.' });
   }
-  writeJson(AUTH_FILE, { ...auth, ...hashPassword(next), updatedAt: new Date().toISOString() });
-  setSessionCookie(res, auth.username);
-  res.json({ ok: true });
+  writeJson(
+    AUTH_FILE,
+    { ...auth, username: nextUsername, ...hashPassword(next), updatedAt: new Date().toISOString() },
+  );
+  setSessionCookie(res, nextUsername);
+  res.json({ ok: true, username: nextUsername });
+});
 });
 
 /* Gestión sencilla de imágenes subidas desde el panel ----------------------- */
