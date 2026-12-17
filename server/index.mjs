@@ -262,7 +262,6 @@ app.post('/api/auth/password', requireAuth, (req, res) => {
   setSessionCookie(res, nextUsername);
   res.json({ ok: true, username: nextUsername });
 });
-});
 
 /* Gestión sencilla de imágenes subidas desde el panel ----------------------- */
 function safeFileName(name) {
