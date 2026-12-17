@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-label="Hexoba Core">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f2f5fa"/>
+      <stop offset="100%" stop-color="#4f46e5" stop-opacity="0.08"/>
+    </linearGradient>
+    <linearGradient id="ac" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4f46e5"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <circle cx="1140" cy="20" r="220" fill="#4f46e5" opacity="0.06"/>
+  
+    <rect x="40" y="40" width="1120" height="820" rx="18" fill="#ffffff" stroke="#e6eaf1" stroke-width="2"/>
+    <path d="M40 86h1120" stroke="#e6eaf1" stroke-width="2"/>
+    <circle cx="68" cy="64" r="6" fill="#f87171"/>
+    <circle cx="90" cy="64" r="6" fill="#fbbf24"/>
+    <circle cx="112" cy="64" r="6" fill="#34d399"/>
+    <rect x="1010" y="54" width="120" height="20" rx="10" fill="#e6eaf1"/>
+  
+  
+    <rect x="40" y="86" width="150" height="774" rx="18" fill="#f7f9fc" stroke="#e6eaf1" stroke-width="2"/>
+    <rect x="58" y="152" width="60" height="14" rx="7" fill="#4f46e5" opacity="0.85"/>
+    
+      <rect x="58" y="198" width="67" height="10" rx="5" fill="#4f46e5" opacity="0.6"/>
+      <circle cx="64" cy="203" r="4" fill="#4f46e5" opacity="0.9"/>
+    
+      <rect x="58" y="238" width="43" height="10" rx="5" fill="#4f46e5" opacity="0.16"/>
+      <circle cx="64" cy="243" r="4" fill="#4f46e5" opacity="0.28"/>
+    
+      <rect x="58" y="278" width="77" height="10" rx="5" fill="#4f46e5" opacity="0.16"/>
+      <circle cx="64" cy="283" r="4" fill="#4f46e5" opacity="0.28"/>
+    
+      <rect x="58" y="318" width="53" height="10" rx="5" fill="#4f46e5" opacity="0.16"/>
+      <circle cx="64" cy="323" r="4" fill="#4f46e5" opacity="0.28"/>
+    
+      <rect x="58" y="358" width="62" height="10" rx="5" fill="#4f46e5" opacity="0.16"/>
+      <circle cx="64" cy="363" r="4" fill="#4f46e5" opacity="0.28"/>
+    
+  
+  <text x="220" y="112" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700" fill="#152238">Hexoba Core</text>
+  <text x="220" y="138" font-family="Inter, Arial, sans-serif" font-size="14" fill="#6b7a90">Gestión empresarial</text>
+  <rect x="220" y="158" width="150" height="30" rx="15" fill="url(#ac)"/>
+  <text x="295" y="178" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff">Nuevo registro</text>
+  
+        <rect x="220" y="212" width="170" height="96" rx="12" fill="#ffffff" stroke="#e6eaf1" stroke-width="2"/>
+        <rect x="236" y="230" width="52" height="8" rx="4" fill="#6b7a90" opacity="0.7"/>
+        <text x="236" y="272" font-family="Inter, Arial, sans-serif" font-size="27" font-weight="700" fill="#152238">1.284</text>
+        <rect x="236" y="284" width="76" height="7" rx="3" fill="#4f46e5" opacity="0.35"/>
+      
+        <rect x="408" y="212" width="170" height="96" rx="12" fill="#ffffff" stroke="#e6eaf1" stroke-width="2"/>
+        <rect x="424" y="230" width="52" height="8" rx="4" fill="#6b7a90" opacity="0.7"/>
+        <text x="424" y="272" font-family="Inter, Arial, sans-serif" font-size="27" font-weight="700" fill="#152238">98,4%</text>
+        <rect x="424" y="284" width="76" height="7" rx="3" fill="#4f46e5" opacity="0.35"/>
+      
+        <rect x="596" y="212" width="170" height="96" rx="12" fill="#ffffff" stroke="#e6eaf1" stroke-width="2"/>
+        <rect x="612" y="230" width="52" height="8" rx="4" fill="#6b7a90" opacity="0.7"/>
+        <text x="612" y="272" font-family="Inter, Arial, sans-serif" font-size="27" font-weight="700" fill="#152238">36</text>
+        <rect x="612" y="284" width="76" height="7" rx="3" fill="#4f46e5" opacity="0.35"/>
+      
+  <rect x="220" y="330" width="546" height="470" rx="12" fill="#ffffff" stroke="#e6eaf1" stroke-width="2"/>
+  <text x="244" y="364" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#152238">Actividad de la operación</text>
+  <rect x="250" y="622" width="59.714285714285715" height="168" rx="6" fill="#4f46e5" opacity="0.35"/><rect x="321.7142857142857" y="518" width="59.714285714285715" height="272" rx="6" fill="#4f46e5" opacity="0.43"/><rect x="393.42857142857144" y="582" width="59.714285714285715" height="208" rx="6" fill="#4f46e5" opacity="0.51"/><rect x="465.14285714285717" y="446" width="59.714285714285715" height="344" rx="6" fill="#4f46e5" opacity="0.59"/><rect x="536.8571428571429" y="538" width="59.714285714285715" height="252" rx="6" fill="#4f46e5" opacity="0.6699999999999999"/><rect x="608.5714285714287" y="410" width="59.714285714285715" height="380" rx="6" fill="#4f46e5" opacity="0.75"/><rect x="680.2857142857143" y="494" width="59.714285714285715" height="296" rx="6" fill="#4f46e5" opacity="0.83"/>
+  <rect x="790" y="330" width="370" height="470" rx="12" fill="#ffffff" stroke="#e6eaf1" stroke-width="2"/>
+  <text x="814" y="364" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#152238">Resumen</text>
+  
+      <circle cx="828" cy="402" r="10" fill="#7c3aed" opacity="0.18"/>
+      <rect x="850" y="397" width="90" height="8" rx="4" fill="#152238" opacity="0.55"/>
+      <rect x="850" y="411" width="130" height="6" rx="3" fill="#6b7a90" opacity="0.45"/>
+      <circle cx="828" cy="456" r="10" fill="#7c3aed" opacity="0.3"/>
+      <rect x="850" y="451" width="90" height="8" rx="4" fill="#152238" opacity="0.55"/>
+      <rect x="850" y="465" width="130" height="6" rx="3" fill="#6b7a90" opacity="0.45"/>
+      <circle cx="828" cy="510" r="10" fill="#7c3aed" opacity="0.42"/>
+      <rect x="850" y="505" width="90" height="8" rx="4" fill="#152238" opacity="0.55"/>
+      <rect x="850" y="519" width="130" height="6" rx="3" fill="#6b7a90" opacity="0.45"/>
+      <circle cx="828" cy="564" r="10" fill="#7c3aed" opacity="0.54"/>
+      <rect x="850" y="559" width="90" height="8" rx="4" fill="#152238" opacity="0.55"/>
+      <rect x="850" y="573" width="130" height="6" rx="3" fill="#6b7a90" opacity="0.45"/>
+      <circle cx="828" cy="618" r="10" fill="#7c3aed" opacity="0.6599999999999999"/>
+      <rect x="850" y="613" width="90" height="8" rx="4" fill="#152238" opacity="0.55"/>
+      <rect x="850" y="627" width="130" height="6" rx="3" fill="#6b7a90" opacity="0.45"/>
+  <rect x="40" y="886" width="1120" height="6" rx="3" fill="url(#ac)"/>
+</svg>

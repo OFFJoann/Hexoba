@@ -1,0 +1,95 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-align: center;
+  white-space: nowrap;
+  transition:
+    background-color var(--dur) var(--ease-out),
+    border-color var(--dur) var(--ease-out),
+    color var(--dur) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur) var(--ease-out);
+}
+
+.btn--sm {
+  padding: 0.45rem 1rem;
+  font-size: var(--text-sm);
+}
+
+.btn--md {
+  padding: 0.7rem 1.5rem;
+  font-size: var(--text-sm);
+}
+
+.btn--lg {
+  padding: 0.9rem 2rem;
+  font-size: var(--text-base);
+}
+
+.btn--block {
+  width: 100%;
+}
+
+/* Variantes --------------------------------------------------------------- */
+.btn--primary {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  box-shadow: var(--shadow-xs);
+}
+
+.btn--primary:hover {
+  background: var(--color-accent-hover);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn--primary:active {
+  transform: translateY(1px);
+}
+
+.btn--secondary {
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+}
+
+.btn--secondary:hover {
+  filter: brightness(1.15);
+}
+
+.btn--secondary:active {
+  transform: translateY(1px);
+}
+
+.btn--outline {
+  background: transparent;
+  border-color: var(--color-line-strong);
+  color: var(--color-ink);
+}
+
+.btn--outline:hover {
+  border-color: var(--color-ink);
+  background: var(--color-overlay-soft-2);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--color-ink);
+}
+
+.btn--ghost:hover {
+  background: var(--color-overlay-strong);
+}
+
+/* Estados ---------------------------------------------------------------- */
+.btn:disabled,
+.btn[aria-disabled='true'] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+  box-shadow: none;
+}

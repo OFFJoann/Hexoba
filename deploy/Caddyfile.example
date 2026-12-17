@@ -1,0 +1,6 @@
+# Ejemplo de reverse proxy con Caddy (HTTPS automático con Let's Encrypt).
+# Reemplaza tu-dominio.com por tu dominio real y apunta el DNS al servidor.
+
+tu-dominio.com {
+    reverse_proxy hexoba:3001
+}

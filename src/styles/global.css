@@ -1,0 +1,323 @@
+﻿/* ==========================================================================
+   1. TOKENS â€” paleta, tipografÃ­a, espaciado, sombras, radios
+   Cambia los colores aquÃ­: todo el sitio lee estas variables.
+   ========================================================================== */
+:root {
+  color-scheme: light;
+
+  /* Superficies y texto */
+  --color-bg: #faf8f5;
+  --color-bg-alt: #f2eee8;
+  --color-surface: #ffffff;
+  --color-ink: #16130f;
+  --color-ink-soft: #3d372f;
+  --color-muted: #6f675c;
+  --color-line: #e4ded4;
+  --color-line-strong: #cfc7ba;
+
+  /* Marca */
+  --color-accent: #b0451f;
+  --color-accent-hover: #8f3717;
+  --color-accent-soft: #f7e8e1;
+  --color-on-accent: #ffffff;
+
+  /* Estados */
+  --color-success: #1f6b4d;
+  --color-success-soft: #e6f2ec;
+  --color-warning: #8a6212;
+  --color-warning-soft: #fbf1dc;
+  --color-danger: #a32c2c;
+
+  /* Fondo oscuro (footer / CTA) */
+  --color-inverse: #16130f;
+  --color-inverse-text: #f5f1ea;
+  --color-inverse-muted: #a49c90;
+
+  /* TipografÃ­a */
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-display: 'Fraunces', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+
+  /* Superficies translÃºcidas / overlays (se adaptan al tema) */
+  --color-overlay-soft: rgba(22, 19, 15, 0.05);
+  --color-overlay-soft-2: rgba(22, 19, 15, 0.04);
+  --color-overlay-strong: rgba(22, 19, 15, 0.06);
+  --shadow-color: 22, 19, 15;
+  --color-on-ink: #faf8f5;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: clamp(1.375rem, 1.1rem + 1.2vw, 1.75rem);
+  --text-2xl: clamp(1.75rem, 1.3rem + 2vw, 2.5rem);
+  --text-3xl: clamp(2.25rem, 1.6rem + 3.4vw, 4rem);
+
+  --leading-tight: 1.08;
+  --leading-snug: 1.3;
+  --leading-normal: 1.65;
+
+  /* Espaciado (escala de 4px) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+
+  /* Radios */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  /* Sombras */
+  --shadow-xs: 0 1px 2px rgba(var(--shadow-color), 0.06);
+  --shadow-sm: 0 2px 8px rgba(var(--shadow-color), 0.07);
+  --shadow-md: 0 10px 30px rgba(var(--shadow-color), 0.1);
+  --shadow-lg: 0 24px 60px rgba(var(--shadow-color), 0.16);
+
+  /* Layout */
+  --container: 1200px;
+  --container-wide: 1360px;
+  --header-height: 72px;
+
+  /* Transiciones */
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur: 260ms;
+  --dur-slow: 500ms;
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-bg: #11100e;
+  --color-bg-alt: #181613;
+  --color-surface: #1d1a17;
+  --color-ink: #f3efe8;
+  --color-ink-soft: #ddd6ca;
+  --color-muted: #a9a196;
+  --color-line: #2f2a25;
+  --color-line-strong: #474038;
+
+  --color-accent: #e07a54;
+  --color-accent-hover: #ee8f6d;
+  --color-accent-soft: #3a221a;
+  --color-on-accent: #1a100d;
+
+  --color-success: #6bc79a;
+  --color-success-soft: #162821;
+  --color-warning: #e7bf6a;
+  --color-warning-soft: #2a2314;
+  --color-danger: #f08a8a;
+
+  --color-inverse: #0b0a09;
+  --color-inverse-text: #f3efe8;
+  --color-inverse-muted: #a9a196;
+
+  --color-overlay-soft: rgba(243, 239, 232, 0.08);
+  --color-overlay-soft-2: rgba(243, 239, 232, 0.06);
+  --color-overlay-strong: rgba(243, 239, 232, 0.1);
+  --shadow-color: 0, 0, 0;
+  --color-on-ink: #11100e;
+}
+
+/* ==========================================================================
+   2. RESET / BASE
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  color: var(--color-ink);
+  background-color: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+picture,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: var(--leading-tight);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+::selection {
+  background: var(--color-accent-soft);
+  color: var(--color-accent-hover);
+}
+
+/* ==========================================================================
+   3. UTILIDADES
+   ========================================================================== */
+.container {
+  width: min(100% - 2.5rem, var(--container));
+  margin-inline: auto;
+}
+
+.container--wide {
+  width: min(100% - 2.5rem, var(--container-wide));
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: var(--space-4);
+  z-index: 200;
+  padding: var(--space-3) var(--space-5);
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+  border-radius: var(--radius-md);
+  transition: top var(--dur) var(--ease-out);
+}
+
+.skip-link:focus-visible {
+  top: var(--space-4);
+}
+
+.section {
+  padding-block: var(--space-9);
+}
+
+.section--tight {
+  padding-block: var(--space-8);
+}
+
+.section--alt {
+  background: var(--color-bg-alt);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.eyebrow::before {
+  content: '';
+  width: 26px;
+  height: 1px;
+  background: currentColor;
+}
+
+.section-heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: 640px;
+  margin-bottom: var(--space-7);
+}
+
+.section-heading__title {
+  font-size: var(--text-2xl);
+}
+
+.section-heading__text {
+  color: var(--color-muted);
+  font-size: var(--text-md);
+}
+
+.section-heading--center {
+  align-items: center;
+  text-align: center;
+  margin-inline: auto;
+}
+
+/* ==========================================================================
+   4. ANIMACIONES
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

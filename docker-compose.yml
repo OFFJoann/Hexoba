@@ -1,0 +1,40 @@
+services:
+  hexoba:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        # URL pública del sitio (canonical/sitemap). Cambia por tu dominio real.
+        VITE_SITE_URL: ${VITE_SITE_URL:-https://www.tudominio.com}
+    container_name: hexoba-web
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3001}:3001"
+    environment:
+      PORT: 3001
+      # IMPORTANTE: define un secreto largo y aleatorio en producción.
+      SESSION_SECRET: ${SESSION_SECRET:-cambia-este-secreto-por-una-cadena-larga-y-aleatoria}
+      # Credenciales iniciales SOLO para el primer arranque (si no existe data/auth.json).
+      # Después cámbialas desde /admin > Seguridad.
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-Cambiar123!}
+      # Pon "true" cuando sirvas detrás de HTTPS (reverse proxy).
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      HEX_DATA_DIR: /app/data
+      HEX_UPLOADS_DIR: /app/uploads
+      HEX_SEED_FILE: /app/seed/seed.json
+    volumes:
+      # Contenido editable y credenciales (persistente)
+      - hexoba_data:/app/data
+      # Imágenes subidas desde el panel (persistente)
+      - hexoba_uploads:/app/uploads
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/api/content').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+volumes:
+  hexoba_data:
+  hexoba_uploads:

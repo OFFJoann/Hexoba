@@ -1,0 +1,62 @@
+.cta-banner {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding: var(--space-8);
+  border-radius: var(--radius-xl);
+  background: var(--color-inverse);
+  color: var(--color-inverse-text);
+  overflow: hidden;
+}
+
+.cta-banner::after {
+  content: '';
+  position: absolute;
+  right: -10%;
+  top: -60%;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(176, 69, 31, 0.55), transparent);
+  pointer-events: none;
+}
+
+.cta-banner__content {
+  position: relative;
+  max-width: 46ch;
+}
+
+.cta-banner__title {
+  font-size: var(--text-2xl);
+}
+
+.cta-banner__text {
+  margin-top: var(--space-3);
+  color: var(--color-inverse-muted);
+}
+
+.cta-banner__actions {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.cta-banner__ghost {
+  border-color: rgba(245, 241, 234, 0.35);
+  color: var(--color-inverse-text);
+}
+
+.cta-banner__ghost:hover {
+  border-color: var(--color-inverse-text);
+  background: rgba(245, 241, 234, 0.1);
+}
+
+@media (max-width: 640px) {
+  .cta-banner {
+    padding: var(--space-6);
+  }
+}

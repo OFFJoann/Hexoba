@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1200" viewBox="0 0 960 1200" role="img" aria-label="Equipo Hexoba">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#101c33"/>
+      <stop offset="100%" stop-color="#4f46e5"/>
+    </linearGradient>
+    <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M60 0H0V60" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.06"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="1200" fill="url(#g)"/>
+  <rect width="960" height="1200" fill="url(#grid)"/>
+  <circle cx="787.1999999999999" cy="216" r="408.00000000000006" fill="#ffffff" opacity="0.05"/>
+  <circle cx="96" cy="1056" r="336.00000000000006" fill="#ffffff" opacity="0.04"/>
+  <g transform="translate(390, 294)" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="0.95">
+    <circle cx="46" cy="60" r="24"/><circle cx="134" cy="60" r="24"/><path d="M8 150c0-26 17-42 38-42s38 16 38 42M96 150c0-26 17-42 38-42s38 16 38 42"/>
+  </g>
+  <text x="480" y="816.0000000000001" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="90" font-weight="700" fill="#ffffff">Equipo Hexoba</text>
+  <text x="480" y="912" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="34" letter-spacing="4" fill="#ffffff" opacity="0.75">SOFTWARE HECHO EN COLOMBIA</text>
+  <rect x="410" y="1008" width="140" height="6" rx="3" fill="#ffffff" opacity="0.6"/>
+</svg>

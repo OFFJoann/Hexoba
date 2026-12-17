@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Hexoba">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#101c33"/>
+      <stop offset="100%" stop-color="#4f46e5"/>
+    </linearGradient>
+    <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M60 0H0V60" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.06"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#g)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <circle cx="983.9999999999999" cy="113.39999999999999" r="214.20000000000002" fill="#ffffff" opacity="0.05"/>
+  <circle cx="120" cy="554.4" r="176.4" fill="#ffffff" opacity="0.04"/>
+  <g transform="translate(510, 111.6)" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="0.95">
+    <path d="M90 12 162 54v84L90 180 18 138V54z"/><path d="M66 58v72M116 58 84 94l32 36"/>
+  </g>
+  <text x="600" y="428.40000000000003" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="47" font-weight="700" fill="#ffffff">Hexoba</text>
+  <text x="600" y="478.8" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="18" letter-spacing="4" fill="#ffffff" opacity="0.75">SOFTWARE PARA EQUIPOS QUE AVANZAN</text>
+  <rect x="530" y="529.1999999999999" width="140" height="6" rx="3" fill="#ffffff" opacity="0.6"/>
+</svg>
